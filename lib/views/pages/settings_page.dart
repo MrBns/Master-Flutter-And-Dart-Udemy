@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app/views/pages/expandec_flex_page.dart';
 
 class SettingsPage extends StatefulWidget {
   const SettingsPage({super.key, required this.title});
@@ -17,16 +18,7 @@ class _SettingsPageState extends State<SettingsPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.title),
-        automaticallyImplyLeading: false,
-        leading: IconButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          icon: Icon(Icons.chevron_left),
-        ),
-      ),
+      appBar: AppBar(title: Text(widget.title)),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsetsGeometry.all(20),
@@ -34,14 +26,44 @@ class _SettingsPageState extends State<SettingsPage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             spacing: 10,
             children: [
-              DropdownButton(
-                value: "e1",
-                items: [
-                  DropdownMenuItem(value: "e1", child: Text("Sabina Yesmin")),
-                  DropdownMenuItem(value: "e2", child: Text("Sabina Yesmin")),
-                  DropdownMenuItem(value: "e3", child: Text("Sabina Yesmin")),
+              Row(
+                spacing: 20,
+                children: [
+                  DropdownButton(
+                    value: "e1",
+                    items: [
+                      DropdownMenuItem(
+                        value: "e1",
+                        child: Text("Sabina Yesmin"),
+                      ),
+                      DropdownMenuItem(
+                        value: "e2",
+                        child: Text("Sabina Yesmin"),
+                      ),
+                      DropdownMenuItem(
+                        value: "e3",
+                        child: Text("Sabina Yesmin"),
+                      ),
+                    ],
+                    onChanged: (value) {},
+                  ),
+
+                  Expanded(
+                    child: FilledButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) {
+                              return ExpandedFlexPage();
+                            },
+                          ),
+                        );
+                      },
+                      child: const Text("Go to Flex"),
+                    ),
+                  ),
                 ],
-                onChanged: (value) {},
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

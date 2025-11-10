@@ -6,4 +6,4 @@ import 'package:flutter/material.dart';
 ValueNotifier<int> selectedPageNotifier = ValueNotifier(0);
 
 // Lightmode darkmode
-ValueNotifier<Brightness> appThemeModeNotifier = ValueNotifier(Brightness.dark);
+ValueNotifier<bool> isDarkModeNotifier = ValueNotifier(true);

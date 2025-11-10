@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_app/data/constant.dart';
 import 'package:flutter_app/data/notifier.dart';
 import 'package:flutter_app/views/pages/home_page.dart';
 import 'package:flutter_app/views/pages/profile_page.dart';
 import 'package:flutter_app/views/pages/settings_page.dart';
 import 'package:flutter_app/views/widgets/navbar_widget.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+enum WidgetTreePages { homepage, profilePage }
+
+Map<WidgetTreePages, Widget> pagesMap = {
+  WidgetTreePages.homepage: HomePage(),
+  WidgetTreePages.profilePage: ProfilePage(),
+};
 
 List<Widget> pages = [HomePage(), ProfilePage()];
 
@@ -19,29 +28,31 @@ class WidgetTree extends StatelessWidget {
           return pages[selectedPage];
         },
       ),
+      extendBody: true,
       appBar: AppBar(
         title: Text("Hello Flutter"),
         actions: [
           IconButton(
-            onPressed: () {
-              appThemeModeNotifier.value =
-                  appThemeModeNotifier.value == Brightness.dark
-                  ? Brightness.light
-                  : Brightness.dark;
-              ;
+            onPressed: () async {
+              final prefs = await SharedPreferences.getInstance();
+
+              isDarkModeNotifier.value = !isDarkModeNotifier.value;
+              await prefs.setBool(
+                KContstant.themeModeKey,
+                isDarkModeNotifier.value,
+              );
             },
             icon: ValueListenableBuilder(
-              valueListenable: appThemeModeNotifier,
+              valueListenable: isDarkModeNotifier,
               builder: (context, value, child) {
-                return Icon(
-                  value == Brightness.dark ? Icons.light_mode : Icons.dark_mode,
-                );
+                return Icon(value ? Icons.light_mode : Icons.dark_mode);
               },
             ),
           ),
           IconButton(
             onPressed: () {
-              Navigator.of(context).push(
+              Navigator.push(
+                context,
                 MaterialPageRoute(
                   builder: (context) => SettingsPage(title: "Setting Page"),
                 ),
